@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --f-sans: 'Inter', system-ui, sans-serif;
+    --f-mono: 'JetBrains Mono', 'Roboto Mono', monospace;
+  }
+}
+
+body {
+  font-family: var(--f-sans);
+  background-color: #0f172a;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.markdown-body {
+  color: #cbd5e1;
+}
+.markdown-body p:not(:last-child) {
+  margin-bottom: 1em;
+}
+.markdown-body strong {
+  color: #f8fafc;
+}
+.markdown-body pre {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-family: var(--f-mono);
+  font-size: 0.875rem;
+  margin: 1em 0;
+}
+.markdown-body code {
+  font-family: var(--f-mono);
+  font-size: 0.875rem;
+  background: rgba(255, 255, 255, 0.05);
+  color: #93c5fd;
+  padding: 0.2em 0.4em;
+  border-radius: 0.25rem;
+}
+.markdown-body pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.markdown-body a {
+  color: #60a5fa;
+}
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 1em 0;
+}
+.markdown-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 1em 0;
+}
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  color: #f8fafc;
+}

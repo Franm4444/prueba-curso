@@ -1,0 +1,6 @@
+{
+  "name": "Asistente AI",
+  "description": "Una aplicaciÃ³n de chat que se comunica con Gemini, siguiendo la estructura modular solicitada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
