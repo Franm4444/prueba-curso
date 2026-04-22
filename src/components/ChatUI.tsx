@@ -47,12 +47,27 @@ export function ChatUI() {
           )
         );
       }
-    } catch (error) {
+    } catch (error: any) {
       if (isLoading) setIsLoading(false);
+      let errorDesc = error.message || "Lo siento, ha ocurrido un error al conectar con el servidor.";
+      
+      // Intentar extraer de JSON si viene codificado como string anidado
+      try {
+        const parsed = JSON.parse(error.message);
+        if (parsed.error && typeof parsed.error.message === 'string') {
+          const innerParsed = JSON.parse(parsed.error.message);
+          if (innerParsed.error && innerParsed.error.message) {
+            errorDesc = innerParsed.error.message;
+          }
+        }
+      } catch (e) {
+        // Ignorar si no se puede parsear
+      }
+
       const errorMsg: Message = {
         id: (Date.now() + 1).toString(),
         role: "model",
-        content: "Lo siento, ha ocurrido un error al conectar con el servidor.",
+        content: "Error: " + errorDesc,
       };
       setMessages((prev) => [...prev, errorMsg]);
     } finally {
